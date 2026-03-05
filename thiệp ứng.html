@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Kỷ Yếu Cute Interactive</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    background:linear-gradient(135deg,#f5e6d3,#ffd6e7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+}
+
+/* Lấp lánh nền */
+.sparkle{
+    position:absolute;
+    font-size:18px;
+    animation:float 4s infinite ease-in-out;
+    opacity:0.6;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0);}
+}
+
+/* CARD */
+.card{
+    width:460px;
+    padding:45px;
+    background:#fff8f0;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,0.15);
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    color:#d48aa6;
+    font-size:34px;
+    margin-bottom:15px;
+}
+
+.info{
+    color:#7a5c48;
+    margin-bottom:30px;
+    line-height:1.6;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-weight:bold;
+    cursor:pointer;
+    margin:5px;
+    transition:0.3s;
+    z-index:3;
+    position:relative;
+}
+
+.join{
+    background:#ff8fab;
+    color:white;
+}
+
+.join:hover{
+    background:#ff6b9a;
+    transform:scale(1.05);
+}
+
+.no{
+    background:#e0c3fc;
+    color:#5a3e2b;
+}
+
+.no:hover{
+    background:#cdb4db;
+    transform:scale(1.05);
+}
+
+/* Thank you */
+.thankyou{
+    display:none;
+    text-align:center;
+}
+
+.cat{
+    font-size:90px;
+}
+
+.board{
+    margin-top:10px;
+    background:white;
+    padding:10px 20px;
+    border-radius:20px;
+    font-size:20px;
+    color:#ff6b9a;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Cry */
+.cry{
+    display:none;
+    font-size:220px;
+    animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-20px);}
+}
+
+/* hiệu ứng nổ */
+.pop{
+    position:absolute;
+    font-size:35px;
+    animation:explode 0.8s ease forwards;
+}
+
+@keyframes explode{
+    0%{transform:scale(0); opacity:1;}
+    100%{transform:scale(2) translateY(-30px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sparkles -->
+<script>
+for(let i=0;i<20;i++){
+    let s = document.createElement("div");
+    s.className="sparkle";
+    s.innerHTML = "✨";
+    s.style.left=Math.random()*100+"%";
+    s.style.top=Math.random()*100+"%";
+    s.style.fontSize=(Math.random()*15+10)+"px";
+    document.body.appendChild(s);
+}
+</script>
+
+<div class="card" id="mainCard">
+
+    <div id="content">
+        <h1>KỶ YẾU</h1>
+
+        <div class="info">
+            ⏰ Thời gian: 9h45 - 11h <br>
+            📸 Hãy đến chụp với Bang nhé <br>
+            🎓 Lưu giữ thanh xuân cùng nhau!
+        </div>
+
+        <button class="join" onclick="joinEvent(event)">💖 Mình sẽ tham gia</button>
+        <button class="no" onclick="notJoin(event)">😢 Không tham gia</button>
+    </div>
+
+    <div class="thankyou" id="thankScreen">
+        <div class="cat">🐱</div>
+        <div class="board">Xin cảm ơn các bạn 💖</div>
+    </div>
+
+    <div class="cry" id="cryFace">😭</div>
+
+</div>
+
+<script>
+function joinEvent(e){
+    e.stopPropagation();
+    document.getElementById("content").style.display="none";
+    document.getElementById("cryFace").style.display="none";
+    document.getElementById("thankScreen").style.display="block";
+}
+
+function notJoin(e){
+    e.stopPropagation();
+    document.getElementById("content").style.display="none";
+    document.getElementById("thankScreen").style.display="none";
+    document.getElementById("cryFace").style.display="block";
+}
+
+/* CLICK BẤT KỲ ĐÂU (TRỪ NÚT) */
+document.addEventListener("click",function(e){
+    if(e.target.tagName==="BUTTON") return;
+
+    const icons = ["🐱","💖","😻","💕","🐾"];
+    for(let i=0;i<6;i++){
+        let pop = document.createElement("div");
+        pop.className="pop";
+        pop.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+        pop.style.left=(e.clientX-10)+"px";
+        pop.style.top=(e.clientY-10)+"px";
+        document.body.appendChild(pop);
+
+        setTimeout(()=>pop.remove(),800);
+    }
+});
+</script>
+
+</body>
+</html>
